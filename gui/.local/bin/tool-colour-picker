@@ -1,0 +1,21 @@
+#!/usr/bin/env sh
+
+set -o errexit -o nounset
+. "$HOME/.local/lib/lib-utils"
+
+require grim
+require slurp
+require magick
+require wl-copy
+
+point=$(tool-select-region -p) || exit 1
+hex=$(grim -g "$point" - | magick - -format '%[hex:p{0,0}]' info:)
+
+[ "${#hex}" -eq 6 ] || die 'cant read the colour'
+
+printf '#%s\n' "$hex"
+printf '#%s' "$hex" | wl-copy
+
+if is_installed notify-send; then
+	notify-send 'colour' "#$hex" >/dev/null 2>&1 || true
+fi

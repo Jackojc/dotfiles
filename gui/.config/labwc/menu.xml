@@ -52,6 +52,10 @@
       <action name="Execute" command="tool-nightmode" />
     </item>
 
+    <item label="colour picker">
+      <action name="Execute" command="tool-colour-picker" />
+    </item>
+
     <separator />
 
     <item label="keep awake (24h)">
