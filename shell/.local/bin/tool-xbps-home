@@ -1,0 +1,15 @@
+#!/usr/bin/env sh
+
+set -o errexit -o nounset
+. "$HOME/.local/lib/lib-utils"
+
+[ "$#" -gt 0 ] || die 'usage: tool-xbps-home <pkg>...'
+
+require xdg-open
+
+for package in "$@"; do
+	homepage=$(xbps-query -R --property=homepage -- "$package") ||
+		die "no such package: '$package'"
+
+	xdg-open "$homepage" >/dev/null 2>&1 &
+done
