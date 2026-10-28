@@ -96,6 +96,7 @@ wlopm         # display power
 wdisplays
 wlr-randr
 shikane       # monitor profiles
+wlsunset      # night light
 
 wev           # input events
 wlrctl        # compositor control
@@ -173,6 +174,7 @@ ffmpeg6
 
 pqiv          # image viewer
 swayimg       # image viewer
+ImageMagick
 
 qrencode
 zbar          # qr reader
@@ -227,12 +229,14 @@ helix
 tree-sitter-cli
 scc           # line counts
 shellcheck
+bash-language-server
 entr          # file watcher
 watchexec     # file watcher
 
 python3
 python3-pipx
 pyright
+black         # formatter
 nodejs
 tinymist      # typst lsp
 
