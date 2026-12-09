@@ -15,6 +15,8 @@
         "custom/xbps",
         "custom/temperature",
         "battery",
+        "custom/network",
+        "bluetooth",
         "wireplumber",
     ],
 
@@ -24,6 +26,7 @@
 
     "modules-right": [
         "tray",
+        "group/weather",
         "clock"
     ],
 
@@ -36,11 +39,12 @@
     // },
 
     "custom/temperature": {
-        "format": " {}",
+        "format": "  {}",
         "exec": "status-temperature",
         "on-click": "foot htop",
         "interval": 10,
-        "tooltip": false
+        "tooltip": false,
+        "hide-empty-text": true
     },
 
     "battery": {
@@ -50,7 +54,7 @@
             "critical": 15
         },
         // "rotate": 90,
-        "format": "{icon} {capacity}%",
+        "format": "{icon}  {capacity}%",
         "format-icons": {
             "default": ["", "", "", "", ""],
             "plugged": ""
@@ -62,17 +66,44 @@
     },
 
     "wireplumber": {
-        "format": "{icon} {volume}%",
-        "format-muted": " ",
+        "format": "{icon}  {volume}%",
+        "format-muted": "  ",
         "on-click": "pavucontrol",
         "max-volume": 100,
         "scroll-step": 0,
         "format-icons": ["", "", ""]
     },
 
+    "custom/network": {
+        "format": "{icon}  {text}",
+        "format-icons": {
+            "wifi": "",
+            "offline": ""
+        },
+        "return-type": "json",
+        "exec": "status-network",
+        "on-click": "iwgtk",
+        "interval": 10,
+        "tooltip": false,
+        "hide-empty-text": true
+    },
+
+    "bluetooth": {
+        "format-on": "  on",
+        "format-off": "",
+        "format-disabled": "",
+        "format-no-controller": "",
+        "format-connected": "  {device_alias}",
+        "format-connected-battery": "  {device_alias} {device_battery_percentage}%",
+        "tooltip-format": "{controller_alias}: {status}",
+        "tooltip-format-connected": "{controller_alias}\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}",
+        "on-click": "foot bluetuith"
+    },
+
     "disk": {
         "interval": 30,
-        "format": " {free}",
+        "format": "  {free}",
         "path": "/home",
         "on-click": "foot dua i /home",
         "tooltip": false,
@@ -80,24 +111,48 @@
     },
 
     "wlr/taskbar": {
-        "format": "{icon} {title}",
+        "format": "{icon}  {name}",
         "icon-size": 16,
         "spacing": 13,
         "on-click-middle": "close",
-        "tooltip": false,
+        "tooltip": true,
         "ignore-list": [],
         "on-click": "activate",
         // "active-first": true,
         "rewrite": {
-            "^(.{16}).+$": "$1…"
+            "^(.{19}).+$": "$1…"
         }
     },
 
     "custom/xbps": {
-        "format": " {}",
+        "format": "  {}",
         "tooltip": false,
         "interval": 60,
         "exec": "status-xbps",
+        "hide-empty-text": true
+    },
+
+    "group/weather": {
+        "orientation": "inherit",
+        "modules": [
+            "custom/weather-temperature",
+            "custom/weather-precipitation"
+        ]
+    },
+
+    "custom/weather-temperature": {
+        "format": "  {}",
+        "tooltip": false,
+        "interval": 900,
+        "exec": "status-weather-temperature",
+        "hide-empty-text": true
+    },
+
+    "custom/weather-precipitation": {
+        "format": "  {}",
+        "tooltip": false,
+        "interval": 900,
+        "exec": "status-weather-precipitation",
         "hide-empty-text": true
     },
 
@@ -108,7 +163,7 @@
     },
 
     "clock": {
-        "format": " {:%I:%M %p │ %a, %d/%m}",
+        "format": "  {:%I:%M %p │ %a, %d/%m}",
         "tooltip-format": "<tt>{calendar}</tt>",
 
         "calendar": {
