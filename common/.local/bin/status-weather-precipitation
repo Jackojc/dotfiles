@@ -1,0 +1,7 @@
+#!/usr/bin/env sh
+
+# random location
+url="https://api.open-meteo.com/v1/forecast?latitude=53.2&longitude=-6.2&hourly=precipitation_probability&forecast_hours=4"
+
+wget --quiet --timeout=10 --tries=1 --output-document=- "$url" |
+	jq --raw-output '.hourly.precipitation_probability[1:] | max | select(. >= 50) | "\(.)%"'

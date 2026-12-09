@@ -10,11 +10,5 @@ done
 
 [ -n "${sensor:-}" ] || exit 1
 
-celsius=$(( ($(cat "$sensor") + 500) / 1000 ))
-
-if [ "$celsius" -ge 80 ]; then
-	echo "${celsius}°C hot"
-
-else
-	echo "${celsius}°C"
-fi
+temp=$(( ($(cat "$sensor") + 500) / 1000 ))
+[ "$temp" -lt 80 ] || echo "${temp}°C"
