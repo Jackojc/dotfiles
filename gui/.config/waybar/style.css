@@ -40,7 +40,8 @@ tooltip {
 #taskbar button {
 	transition: all 0.1s cubic-bezier(0.165, 0.84, 0.44, 1);
 
-	min-width: 139px;
+	min-width: 86px;
+	padding: 0 8px;
 	border-bottom: 1px solid @border_main;
 }
 

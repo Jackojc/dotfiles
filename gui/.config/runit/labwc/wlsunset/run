@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+
+# coordinates set to a random point
+exec wlsunset -t 5000 -l 53.2 -L -6.2 2>&1

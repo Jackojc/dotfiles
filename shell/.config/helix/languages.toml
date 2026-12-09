@@ -35,7 +35,7 @@ language-id = "meson"
 file-types = [ { glob = "meson.build" }, { glob = "meson_options.txt" } ]
 roots = [ "meson.build", "meson_options.txt" ]
 indent = { tab-width = 2, unit = "  " }
-# language-servers = [ "meson-format" ]
+language-servers = []
 formatter = { command = "meson", args = ["format", "-"] }
 
 [[language]]
