@@ -1,0 +1,25 @@
+#!/usr/bin/env sh
+
+iwd() { busctl --json=short call net.connman.iwd "$@"; }
+device=$(ip -json route get 1.1.1.1 2> /dev/null | jq --raw-output '.[0].dev')
+
+if [ -z "$device" ]; then
+	echo '{"text": "offline", "alt": "offline"}'
+	exit
+fi
+
+station=$(iwd / org.freedesktop.DBus.ObjectManager GetManagedObjects 2>/dev/null |
+	jq --raw-output --arg device "$device" '.data[0] | to_entries[] |
+		select(.value."net.connman.iwd.Device".Name.data == $device).key')
+
+if [ -z "$station" ]; then
+	echo '{"text": ""}'
+	exit
+fi
+
+# -110dBm = 0%, -40dBm = 100%.
+quality=$(iwd "$station" net.connman.iwd.StationDiagnostic GetDiagnostics |
+	jq --raw-output '.data[0].RSSI.data | numbers | (. + 110) * 100 / 70 | floor |
+		fmin(fmax(.; 0); 100) | "\(.)%"')
+
+echo "{\"text\": \"${quality:-?}\", \"alt\": \"wifi\"}"
