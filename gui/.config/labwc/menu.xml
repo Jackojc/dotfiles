@@ -58,12 +58,16 @@
 
     <separator />
 
-    <item label="keep awake (24h)">
-      <action name="Execute" command="elogind-inhibit --what=idle:sleep --who=labwc-menu --why='keep awake (24h)' sleep 86400" />
+    <item label="keep awake (12h)">
+      <action name="Execute" command="elogind-inhibit --what=idle:sleep --who=labwc-menu --why='keep awake (14h)' sleep 43200" />
     </item>
 
     <item label="screens off">
       <action name="Execute" command="labwc-screens-off" />
+    </item>
+
+    <item label="suspend">
+      <action name="Execute" command="loginctl suspend" />
     </item>
 
     <item label="hibernate">
